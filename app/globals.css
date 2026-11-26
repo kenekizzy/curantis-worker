@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-hw-900: #1A7A4A;
+  --color-hw-600: #22A05E;
+  --color-hw-100: #D5F0E0;
+
+  --color-hs-900: #7D3C98;
+  --color-hs-600: #9B59B6;
+  --color-hs-100: #EDE0F7;
+
+  --color-verified: #10b981;
+  --color-pending: #f59e0b;
+  --color-active: #3b82f6;
+  --color-completed: #6b7280;
+
+  --color-earning: #059669;
+  --color-pending-pay: #d97706;
+
+  --color-background-tertiary: #18181b;
+  --color-border-secondary: #27272a;
+  --color-border-tertiary: #3f3f46;
+  --color-text-secondary: #a1a1aa;
+  --color-text-tertiary: #71717a;
+
+  --color-landing-bg: #faf5ec;
+  --color-landing-bg-alt: #f3e7d4;
+  --color-landing-accent: #c8763a;
+  --color-landing-accent-strong: #b3672f;
+  --color-landing-ink: #211c16;
+  --color-landing-ink-soft: #6b6259;
+  --color-landing-border: #e7dcc9;
+  --color-landing-dark: #211c16;
+  --color-landing-dark-soft: #a89c8c;
+
+  --foreground: #1A1410;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --radius-card: 0.75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility glass-nav {
+    background: rgba(250, 248, 243, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
+
+:root {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0a0a0a;
+  color: #ededed;
+}
+
+.landing-page {
+  color-scheme: light;
+}
+
+
+
+
+ @utility glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+ @utility hero-glow {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(193, 123, 63, 0.10) 0%,
+      rgba(250, 248, 243, 0) 70%
+    );
+  }
+
+ @utility grid-bg {
+    background-size: 44px 44px;
+    background-image:
+      linear-gradient(to right, rgba(193, 123, 63, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(193, 123, 63, 0.04) 1px, transparent 1px);
+  }
+
+ @utility blob-amber {
+    background: radial-gradient(circle, rgba(193, 123, 63, 0.18) 0%, transparent 70%);
+    filter: blur(60px);
+  }
+
+ @utility blob-cream {
+    background: radial-gradient(circle, rgba(232, 169, 106, 0.14) 0%, transparent 70%);
+    filter: blur(80px);
+  }
+
+ @utility text-hero-xl {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+  }
+
+ @utility text-section-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+ @utility feature-card-hover {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                border-color 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(193, 123, 63, 0.18);
+      border-color: rgba(193, 123, 63, 0.35);
+    }
+  }
+
+ @utility scroll-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+ @utility animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+
+ @utility animate-float-delayed {
+    animation: float 6s ease-in-out 1.5s infinite;
+  }
+
+ @utility animate-blob {
+    animation: blob 8s ease-in-out infinite;
+  }
+
+ @utility animate-blob-delayed {
+    animation: blob 10s ease-in-out 2s infinite;
+  }
+
+ @utility animate-fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+ @utility stagger-1 { animation-delay: 0.1s; }
+ @utility stagger-2 { animation-delay: 0.2s; }
+ @utility stagger-3 { animation-delay: 0.3s; }
+ @utility stagger-4 { animation-delay: 0.4s; }
+ @utility stagger-5 { animation-delay: 0.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.08); }
+  66% { transform: translate(-20px, 20px) scale(0.94); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes ping-slow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.5); opacity: 0; }
+}
+
+@utility animate-ping-slow {
+  animation: ping-slow 2s ease-in-out infinite;
 }
